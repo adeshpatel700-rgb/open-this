@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#deedf8">
+<title>For You ♡</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="garden" aria-hidden="true"></div>
+<audio loop src="assets/song.mp3" preload="metadata"></audio>
+<button id="music" aria-label="Play music" title="Music"><svg viewBox="0 0 32 32" width="26" fill="currentColor"><path d="M12 6L26 3V21a4.8 3.7 -20 1 1-2-3V10l-10 2v12a4.8 3.7 -20 1 1-2-3Z"/><path class="slash" d="M4 4L28 28" stroke="white" stroke-width="5"/><path class="slash" d="M4 4L28 28" stroke="currentColor" stroke-width="2"/></svg></button>
+<button id="back" hidden aria-label="Previous page">←</button>
+<main>
+<section id="gift">
+<div class="intro">
+<img class="bow" src="assets/bow.svg" alt="">
+<h1>For You</h1>
+<button id="envelope" aria-label="Open your letter">
+<img class="spray" src="assets/spray.svg" alt=""><img class="spray second" src="assets/spray.svg" alt="">
+<span class="paper"></span><span class="insert">With love ♡</span>
+<svg class="front" viewBox="0 0 500 320">
+<defs>
+<linearGradient id="side" x2="0" y2="1"><stop stop-color="#eae3d7"/><stop offset=".6" stop-color="#fffdf6"/><stop offset="1" stop-color="#eae4d9"/></linearGradient>
+<linearGradient id="ivory" x2=".15" y2="1"><stop stop-color="#fffef7"/><stop offset="1" stop-color="#f6f1e5"/></linearGradient>
+</defs>
+<path d="M0 0L250 178L500 0V320H0Z" fill="url(#side)"/>
+<path class="fold" d="M0 320L233 138Q250 125 267 138L500 320Z" fill="url(#ivory)"/>
+<path d="M10 24V310H490V24" fill="none" stroke="#95b4ce" stroke-width="1.5" stroke-dasharray="6 5"/>
+</svg>
+<svg class="flap" viewBox="0 0 500 320">
+<path d="M0 0L229 190Q250 207 271 190L500 0Z" fill="#faf6eb"/>
+<path d="M10 1L230 181Q250 197 270 181L490 1" fill="none" stroke="#b4cfe6" stroke-width="17" stroke-linecap="round" stroke-dasharray=".1 15"/>
+<path d="M0 0L230 176Q250 191 270 176L500 0" fill="url(#ivory)" stroke="#96b6d5" stroke-width="2"/>
+<path d="M17 2L230 165Q250 181 270 165L483 2" fill="none" stroke="#82a7c9" stroke-width="1.5" stroke-dasharray="6 5"/>
+</svg>
+<img class="seal" src="assets/seal.svg" alt="">
+</button>
+<button id="hint">Tap the seal to open
+<svg viewBox="0 0 90 75"><path d="M3 67Q59 68 60 42C62 18 36 26 47 40Q82 59 80 4M69 17L80 4L88 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+</section>
+<section id="letter" hidden>
+<h1>A letter for you</h1>
+<article><img class="corner" alt="" src="assets/bow.svg">
+<div id="words">My love,
+
+If I could save a little piece of every day, I’d keep the moments when you make me laugh so hard I forget what we were talking about.
+
+I love the big adventures, but it’s the quiet little things with you that feel like home.
+
+Here’s to a lifetime of ordinary days together.
+
+Always yours, ♡</div>
+</article>
+<button class="next">Our Memories →</button>
+</section>
+<section id="memories" hidden>
+<h1>Our Memories</h1>
+<p>Swipe a photo away or tap to see it closer</p>
+<div id="grid"></div>
+<button id="restore" hidden>↺ Bring photos back</button>
+<button class="next">Our Song →</button>
+</section>
+<section id="song" hidden>
+<h1>Our Song</h1>
+<div class="tv">
+<div class="screen"><div class="disc"></div><div class="bars"></div></div>
+<div class="knobs"><i></i><i></i><b></b></div>
+<img src="assets/bow.svg" alt="">
+</div>
+<p id="track">Little Moments</p>
+<div class="player"><button id="play" aria-label="Play song">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Seek"><time>0:00</time></div>
+<div id="error" role="status"></div>
+<button class="next">One last thing →</button>
+</section>
+<section id="final" hidden><img src="assets/bow.svg" alt=""><h1>I Love You</h1><p>Today, tomorrow &amp; always.</p><button id="again">↺ Open again</button></section>
+</main>
+<dialog><button aria-label="Close photo">×</button><div></div></dialog>
+<div id="flowers" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body></html>
