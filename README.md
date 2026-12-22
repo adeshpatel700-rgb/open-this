@@ -1,6 +1,6 @@
 # For You
 
-[Open the love letter](https://adeshpatel700-rgb.github.io/digital-love-letter/).
+[Open the love letter](https://adeshpatel700-rgb.github.io/open-this/).
 
 Tap the seal to begin. Swipe a Polaroid sideways to dismiss it or tap it for a closer look. Music starts on request. The experience respects reduced-motion preferences.
 
@@ -11,6 +11,6 @@ Tap the seal to begin. Swipe a Polaroid sideways to dismiss it or tap it for a c
 - Replace assets/song.mp3 and change the track title in index.html. The included track is an original instrumental loop.
 
 The site uses plain HTML, CSS and JavaScript. Fonts, artwork, photos and music are included. No build step is required.
-[Open the pixel love letter](https://adeshpatel700-rgb.github.io/digital-love-letter/pixel.html). Pull the bow or tap to open. This version keeps its own placeholders.
+[Open the pixel love letter](https://adeshpatel700-rgb.github.io/open-this/pixel.html). Pull the bow or tap to open. This version keeps its own placeholders.
 
 [Apple Cat reaction on Tenor](https://tenor.com/en-IN/view/apple-cat-gun-apple-cat-gun-shoot-gif-4818290907252611625)
