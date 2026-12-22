@@ -160,7 +160,7 @@ function loadSong(){
  player.referrerPolicy='strict-origin-when-cross-origin';
  const start=parseInt(link.searchParams.get('t'),10);
  player.src='https://www.youtube-nocookie.com/embed/'+link.searchParams.get('v')+
-  '?playsinline=1&rel=0&start='+start;
+  '?autoplay=1&playsinline=1&rel=0&start='+start;
  $('.screen').replaceChildren(player);
  const next=$('#song .next');
  next.textContent=musicReturn?'← Go back':'One last thing →';

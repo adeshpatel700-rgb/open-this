@@ -2,7 +2,7 @@
 
 [Open the love letter](https://adeshpatel700-rgb.github.io/open-this/).
 
-Tap the seal to begin. Swipe a Polaroid sideways to dismiss it or tap it for a closer look. Music starts on request. The experience respects reduced-motion preferences.
+Tap the seal to begin. Swipe a Polaroid sideways to dismiss it or tap it for a closer look. Opening Our Song requests playback. Tap the TV if your browser blocks autoplay. The experience respects reduced-motion preferences.
 
 ## Personalize
 
