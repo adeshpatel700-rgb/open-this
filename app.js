@@ -35,25 +35,20 @@ function show(index){
  title.focus({preventScroll:true});
  scrollTo(0,0);
 }
-let reactionTimer;
 function resetQuestion(){
- clearTimeout(reactionTimer);
  $('#cat').hidden=true;
  $('#daisy').hidden=false;
  $('#reply').textContent='Almost two years later… ♡';
- $('#no').disabled=false;
+ $('#no').hidden=false;
+ $('.answers').classList.remove('expanded');
 }
 $('#no').onclick=()=>{
- $('#no').disabled=true;
+ $('#no').hidden=true;
  $('#daisy').hidden=true;
  $('#cat').hidden=false;
  $('#reply').textContent='The cat would like a recount.';
- reactionTimer=setTimeout(()=>{
-  $('#cat').hidden=true;
-  $('#daisy').hidden=false;
-  $('#reply').textContent='One more try? ♡';
-  $('#no').disabled=false;
- },1600);
+ $('.answers').classList.add('expanded');
+ $('#yes').focus({preventScroll:true});
 };
 function openLetter(){
  if(busy)return;
@@ -159,3 +154,17 @@ audio.ontimeupdate=()=>{
 };
 seek.oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*seek.value/1000};
 
+
+const languageButtons = document.querySelectorAll('.languages button');
+for (const button of languageButtons) {
+ button.onclick = () => {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  for (const option of languageButtons) {
+   const active = option === button;
+   option.setAttribute('aria-pressed', String(active));
+   document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+  }
+  // Let readers switch even while the first letter is being revealed.
+  for (const animation of $('#words').getAnimations()) animation.finish();
+ };
+}
