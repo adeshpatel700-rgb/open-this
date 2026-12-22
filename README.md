@@ -11,3 +11,5 @@ Tap the seal to begin. Swipe a Polaroid sideways to dismiss it or tap it for a c
 - Replace assets/song.mp3 and change the track title in index.html. The included track is an original instrumental loop.
 
 The site uses plain HTML, CSS and JavaScript. Fonts, artwork, photos and music are included. No build step is required.
+[Open the pixel love letter](https://adeshpatel700-rgb.github.io/digital-love-letter/pixel.html). Pull the bow or tap to open. The photo gallery uses the same six numbered images.
+

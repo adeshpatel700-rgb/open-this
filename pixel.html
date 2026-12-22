@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe9d2">
+<title>Happy 1 Month ♥</title>
+<style>
+@font-face{font-family:Pixel;src:url(assets/vt323.ttf)}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#ffe9d2;color:#3c132c;display:grid;place-items:center;min-height:100vh;min-height:100svh;font-family:Pixel,monospace}
+main{width:min(100vw,75svh,580px);aspect-ratio:3/4;container-type:inline-size;position:relative;text-align:center}
+canvas{image-rendering:pixelated;width:100%;display:block}
+#sky{position:fixed;inset:0;height:100%;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;background:transparent;border:0;touch-action:manipulation}
+[hidden]{display:none!important}
+#start{position:absolute;inset:0;width:100%;height:100%;touch-action:none;font-size:6.8cqw;color:#9d2446}
+#start canvas,#scene{position:absolute;inset:0}
+#start span{position:absolute;left:0;width:100%;top:31%}
+#start span:last-child{top:75%}
+#window{position:absolute;top:16%;left:6.67%;width:86.66%;height:81%;background:#ffc8c2;border:.8cqw solid;box-shadow:2.3cqw 2.3cqw #f899a3;animation:pop .3s steps(6)}
+@keyframes pop{from{scale:.3;opacity:.15}}
+header{display:flex;align-items:center;background:#b4244e;color:#fff7e5;border-bottom:.8cqw solid #3c132c;height:9.5%;font-size:8cqw;padding:0 1.3cqw 0 3cqw;gap:2cqw}
+header button{background:#fff8e5;box-shadow:.6cqw .6cqw #801936;border:.7cqw solid #391329;color:#391329;font-size:6cqw;line-height:4.2cqw;width:6.6cqw;height:6cqw;position:relative}
+header button:after{content:'';position:absolute;inset:-2cqw -1cqw}
+#mini{margin-left:auto}
+#meter{height:9.6%;background:#fff9e8;border-bottom:.75cqw solid;display:flex;align-items:center;justify-content:center;gap:4.6cqw}
+.icon{display:inline-block;width:5.6cqw;height:4.8cqw;background:#ed4055;clip-path:polygon(12% 0,38% 0,38% 14%,62% 14%,62% 0,88% 0,88% 14%,100% 14%,100% 55%,87% 55%,87% 69%,74% 69%,74% 83%,62% 83%,62% 100%,38% 100%,38% 83%,26% 83%,26% 69%,13% 69%,13% 55%,0 55%,0 14%,12% 14%)}
+header .icon{background:#ff9fa8}
+#scene{top:19%;height:81%;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='22'%3E%3Cpath fill='%23ee9c9b' d='M8 6h2v2H8zm4 0h2v2h-2zm-2 2h2v2h-2z'/%3E%3C/svg%3E") 0 0/8cqw 7.33cqw}
+h1{font:normal 8.35cqw/1 Pixel;margin:2.5cqw auto 0;position:relative;z-index:1}
+h1 .icon{width:4cqw;height:3.6cqw}
+#dog{position:absolute;width:60%;left:20%;top:32%;height:46%}
+.choice{position:absolute;background:#fff9e8;border:.8cqw solid #41132e;box-shadow:0 1.2cqw #9c2346;color:#a12244;font-size:8cqw;line-height:1;transition:left .18s steps(5),top .18s steps(5),width .2s}
+#yes{left:14%;top:80%;width:30%;height:15%;outline:.75cqw dashed #a12244;outline-offset:2cqw;font-weight:bold}
+#no{left:61%;top:80%;width:24%;height:16%;padding-top:3cqw;z-index:2}
+#no:before{content:'▪ ▪';position:absolute;top:-2cqw;left:0;width:100%;color:#41132e}
+#no:after{content:'';position:absolute;inset:-1.5cqw}
+#win{position:absolute;inset:19% 0 0}
+#pic{display:block;width:68%;height:63%;object-fit:cover;margin:2cqw auto;border:1.5cqw solid ivory;outline:.8cqw solid;box-shadow:2cqw 2cqw #ea959b}
+nav{display:flex;align-items:center;justify-content:center;gap:5cqw;font-size:7cqw}
+nav button{width:15cqw;height:13cqw}
+#window.small{height:8.5%;top:85%}
+.small header{height:100%}
+.small #meter,.small #scene,.small #win{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<canvas id="sky"></canvas>
+<main>
+<button id="start" aria-label="Pull and release the bow or tap to open"><canvas width="150" height="200"></canvas><span><i class="icon"></i> Happy 1 Month <i class="icon"></i></span><span>Pull and let go</span></button>
+<div id="window" hidden>
+<header><i class="icon"></i> LOVE<button id="mini" aria-label="Minimize or restore">-</button><button id="close" aria-label="Start over">x</button></header>
+<div id="meter" aria-label="Love meter"></div>
+<div id="scene">
+<h1>Happy 1 month,<br>my love <i class="icon"></i><br>Still love me?</h1>
+<canvas id="dog" width="76" height="60"></canvas>
+<button id="yes" class="choice">YES</button><button id="no" class="choice">NO!</button>
+</div>
+<div id="win" hidden><h1>I love you too! <i class="icon"></i></h1><img id="pic" alt=""><nav><button id="prev" aria-label="Previous photo">&lt;</button><span id="count"></span><button id="next" aria-label="Next photo">&gt;</button></nav></div>
+</div>
+</main>
+<script src="pixel.js"></script>
+<style>#pic{touch-action:pan-y;-webkit-user-drag:none}#yes:focus:not(:focus-visible){outline:.75cqw dashed #a12244}</style>
+</html>

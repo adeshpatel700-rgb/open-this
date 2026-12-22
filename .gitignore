@@ -16,3 +16,5 @@
 !/photos/
 /photos/*
 !/photos/[1-6].jpg
+!/pixel.html
+!/pixel.js
