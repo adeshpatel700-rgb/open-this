@@ -3,7 +3,6 @@
 !/.nojekyll
 !/README.md
 !/index.html
-!/qr.html
 !/app.js
 !/style.css
 !/assets/
@@ -18,3 +17,5 @@
 !/photos/[1-6].jpg
 !/pixel.html
 !/pixel.js
+!/photos/memory-[1-6].jpg
+!/assets/apple-cat.gif

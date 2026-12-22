@@ -111,9 +111,30 @@ time{width:44px}
 }
 h1:focus{outline:none}
 main{overflow:clip} #gift{overflow:hidden}
-#card a{width:min(94vw,60svh,550px);filter:drop-shadow(1px 6px 9px #37557929)}
-#card img{width:100%}
-#card p{font-size:30px}
 main:has(#final:not([hidden])){z-index:1}
 body:has(#final:not([hidden])) #flowers{z-index:0}
 #final h1,#final p{text-shadow:0 0 6px #fff,0 0 18px white}
+#question .note{position:relative;background:#fffdf5;width:min(86vw,435px);text-align:center;padding:52px 12px 36px;box-shadow:0 12px 24px #32496630;outline:2px dashed #a3c4df;outline-offset:-11px;border-radius:6px}
+.topBow{width:30%;position:absolute;top:0;left:50%;transform:translate(-50%,-48%) rotate(-5deg);filter:drop-shadow(1px 4px 3px #32496624)}
+.note p:first-of-type{font-size:32px}
+.note h1{font-size:clamp(40px,12vw,65px)}
+.reaction{height:clamp(118px,22svh,174px);display:grid;place-items:center}
+#daisy{width:100px;animation:float 3s infinite alternate}
+#cat{height:100%;max-height:clamp(118px,22svh,174px)}
+#reply{font-size:clamp(19px,5.4vw,24px)}
+.answers{display:flex;justify-content:center;gap:15px;margin-top:20px}
+.answers button{margin:0;height:50px;min-width:95px;border-radius:30px;border:1px solid #87a9ca;font-size:25px}
+#yes{background:#cde6fa;min-width:122px}
+#no:disabled{opacity:.55}
+#grid img{aspect-ratio: .9;object-position:50% 25%}
+#grid button:nth-child(2) img{object-position:50% 0%}
+#grid button:nth-child(3) img{object-position:50% 60%}
+#grid button:nth-child(4) img{object-position:64% 25%}
+#grid button:nth-child(5) img{object-position:55% 70%}
+#grid button[data-strip] .print{display:block;aspect-ratio:.9;overflow:hidden;margin-bottom:6px}
+#grid button[data-strip] img{width:174%;aspect-ratio:auto;transform:translateY(-8%)}
+dialog .print{display:block}
+dialog img{background:transparent}
+#words{animation-duration:4.4s}
+#letter article{padding-bottom:32px}
+@media(max-height:520px){#question{padding-top:100px}}

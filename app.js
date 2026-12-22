@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s);
-const photos = ['Our first date','Golden hour','Just us','Coffee for two','That little trip','My favorite smile'];
+const photos = ['A little longer ♡','My sunshine','That look','Cutest smile','Menu, please!','Photo booth ♡'];
+const descriptions = ['A hug under the lanterns','Harshita waving in yellow','Harshita beside the fairy lights','A big smile with a shopping bag','Laughing over the menu','Two pictures from the photo booth'];
 function ornament(kind,x,y,size){
  const el=document.createElement(kind==='heart'?'span':'img');
  if(kind==='heart') el.textContent='♥';
@@ -13,13 +14,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,busy=false;
 const flowers=$('#flowers');
 function show(index){
+ if(sections[current].id==='question')resetQuestion();
  sections[current].hidden=true;
  current=index;
  sections[index].hidden=false;
  $('#back').hidden=!index;
  $('#gift').classList.remove('open');
  if(!busy)flowers.replaceChildren();
- if(index===4 && !reduced.matches){
+ if(sections[index].id==='final' && !reduced.matches){
   for(let i=0;i<26;i++){
    const el=ornament(['heart','bloom','daisy'][i%3],Math.random()*100,0,14+Math.random()*20+'px');
    el.className='fall';
@@ -33,6 +35,26 @@ function show(index){
  title.focus({preventScroll:true});
  scrollTo(0,0);
 }
+let reactionTimer;
+function resetQuestion(){
+ clearTimeout(reactionTimer);
+ $('#cat').hidden=true;
+ $('#daisy').hidden=false;
+ $('#reply').textContent='Almost two years later… ♡';
+ $('#no').disabled=false;
+}
+$('#no').onclick=()=>{
+ $('#no').disabled=true;
+ $('#daisy').hidden=true;
+ $('#cat').hidden=false;
+ $('#reply').textContent='The cat would like a recount.';
+ reactionTimer=setTimeout(()=>{
+  $('#cat').hidden=true;
+  $('#daisy').hidden=false;
+  $('#reply').textContent='One more try? ♡';
+  $('#no').disabled=false;
+ },1600);
+};
 function openLetter(){
  if(busy)return;
  if(reduced.matches)return show(1);
@@ -67,17 +89,21 @@ $('#restore').onclick=restore;
 photos.forEach((caption,i)=>{
  const card=document.createElement('button');
  card.className='photo';
+ if(i===5)card.dataset.strip='true';
  card.dataset.angle=[-4,4,3,-3,-5,4][i]+'deg';
  const img=new Image();
- img.alt='Memory '+(i+1);
+ img.alt=descriptions[i];
  img.onerror=()=>{
   const placeholder=document.createElement('span');
   placeholder.className='placeholder';
   placeholder.textContent='Photo 0'+(i+1);
   img.replaceWith(placeholder);
  };
- img.src='photos/'+(i+1)+'.jpg';
- card.append(img,caption);
+ img.src='photos/memory-'+(i+1)+'.jpg';
+ const print=document.createElement('span');
+ print.className='print';
+ print.append(img);
+ card.append(print,caption);
  $('#grid').append(card);
  let start=null,delta=0;
  card.onpointerdown=e=>{
