@@ -14,10 +14,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A pair of curious eyes on a light blue background">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 <body>
 <div class="garden" aria-hidden="true"></div>
-<button id="music" aria-label="Open our song" title="Our Song"><svg viewBox="0 0 32 32" width="26" fill="currentColor"><path d="M12 6L26 3V21a4.8 3.7 -20 1 1-2-3V10l-10 2v12a4.8 3.7 -20 1 1-2-3Z"/></svg></button>
+<audio loop src="assets/jag-ghoomeya.mp3#t=43" preload="metadata"></audio>
+<button id="music" aria-label="Play music" title="Music"><svg viewBox="0 0 32 32" width="26" fill="currentColor"><path d="M12 6L26 3V21a4.8 3.7 -20 1 1-2-3V10l-10 2v12a4.8 3.7 -20 1 1-2-3Z"/><path class="slash" d="M4 4L28 28" stroke="white" stroke-width="5"/><path class="slash" d="M4 4L28 28" stroke="currentColor" stroke-width="2"/></svg></button>
 <button id="back" hidden aria-label="Previous page">←</button>
 <main>
 <section id="gift">
@@ -114,18 +115,19 @@ Adesh ♡</div></div>
 <section id="song" hidden>
 <h1>Our Song</h1>
 <div class="tv">
-<div class="screen"></div>
+<button class="screen" aria-label="Play song"><span class="disc"></span></button>
 <div class="knobs"><i></i><i></i><b></b></div>
 <img src="assets/bow.svg" alt="">
 </div>
 <p id="track">Jag Ghoomeya</p>
 <p class="artist">Rahat Fateh Ali Khan · Sultan</p>
-<a id="listen" href="https://www.youtube.com/watch?v=YU2ZRXxWRxQ&amp;t=43s" target="_blank" rel="noopener">Open on YouTube ↗</a>
+<div class="player"><button id="play" aria-label="Play song">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Seek"><time>0:43</time></div>
+<div id="error" role="status"></div>
 <button class="next">One last thing →</button>
 </section>
 <section id="final" hidden><img src="assets/bow.svg" alt=""><h1>I Love You</h1><p>Harshita, today and always. ♡<br>— Adesh</p><button id="again">↺ Open again</button></section>
 </main>
 <dialog><button aria-label="Close photo">×</button><div></div></dialog>
 <div id="flowers" aria-hidden="true"></div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body></html>

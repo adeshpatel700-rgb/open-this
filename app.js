@@ -14,14 +14,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,busy=false;
 const flowers=$('#flowers');
 function show(index){
- if(sections[current].id==='song') $('.screen').replaceChildren();
- const onSong=sections[index].id==='song';
- $('#music').hidden=onSong;
- if(onSong)loadSong();
- if(!musicReturn && sections[current].id==='question')resetQuestion();
+ if(sections[current].id==='question')resetQuestion();
  sections[current].hidden=true;
  current=index;
  sections[index].hidden=false;
+ if(sections[index].id==='song' && audio.paused)startMusic();
  $('#back').hidden=!index;
  $('#gift').classList.remove('open');
  if(!busy)flowers.replaceChildren();
@@ -75,21 +72,9 @@ function openLetter(){
  },1720);
 }
 $('#envelope').onclick=$('#hint').onclick=openLetter;
-let musicReturn=null;
-function leaveSong(){
- const target=musicReturn;
- musicReturn=null;
- show(target.index);
- scrollTo(0,target.scroll);
-}
-$('#music').onclick=()=>{
- if(busy)return;
- musicReturn={index:current,scroll:scrollY};
- show(sections.indexOf($('#song')));
-};
-$('#back').onclick=()=>musicReturn ? leaveSong() : show(current-1);
+$('#back').onclick=()=>show(current-1);
 document.querySelectorAll('.next').forEach(btn=>btn.onclick=()=>show(current+1));
-$('#again').onclick=()=>{restore();show(0)};
+$('#again').onclick=()=>{restore(); audio.pause();audio.currentTime=startTime;show(0)};
 const modal=$('dialog');
 modal.onclick=()=>modal.close();
 function restore(){
@@ -152,20 +137,44 @@ photos.forEach((caption,i)=>{
  };
 });
 restore();
-function loadSong(){
- const link=new URL($('#listen').href);
- const player=document.createElement('iframe');
- player.title='Jag Ghoomeya — Rahat Fateh Ali Khan';
- player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
- player.referrerPolicy='strict-origin-when-cross-origin';
- const start=parseInt(link.searchParams.get('t'),10);
- player.src='https://www.youtube-nocookie.com/embed/'+link.searchParams.get('v')+
-  '?autoplay=1&playsinline=1&rel=0&start='+start;
- $('.screen').replaceChildren(player);
- const next=$('#song .next');
- next.textContent=musicReturn?'← Go back':'One last thing →';
- next.onclick=()=>musicReturn ? leaveSong() : show(current+1);
+const audio=$('audio'), play=$('#play'),seek=$('input'), music=$('#music');
+const startTime=43;
+const screenButton=$('.screen');
+const errorLabel=$('#error');
+let needsCue=true;
+function cue(){
+ if(needsCue && Number.isFinite(audio.duration)){
+  audio.currentTime=audio.duration>startTime ? startTime : 0;
+  needsCue=false;
+ }
 }
+audio.addEventListener('loadedmetadata',cue);
+async function startMusic(){
+ errorLabel.textContent='';
+ cue();
+ try{await audio.play()}
+ catch(error){
+  if(error.name==='AbortError')return;
+  errorLabel.textContent=error.name==='NotAllowedError'?'Tap the record to play ♡':'Couldn’t load the song. Tap the record to retry.';
+ }
+}
+music.onclick=screenButton.onclick=play.onclick=()=>{
+ if(audio.paused)startMusic();
+ else audio.pause();
+};
+audio.onplay=audio.onpause=()=>{
+ const active=!audio.paused;
+ document.body.classList.toggle('playing',active);
+ play.textContent=active?'Ⅱ':'▶';
+ for(const el of [music,play,screenButton]) el.setAttribute('aria-label',active?'Pause music':'Play music');
+};
+audio.ontimeupdate=()=>{
+ const s=Math.floor(audio.currentTime);
+ $('time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ if(audio.duration)seek.value=audio.currentTime/audio.duration*1000;
+};
+seek.oninput=()=>{if(audio.duration){needsCue=false;audio.currentTime=audio.duration*seek.value/1000}};
+
 
 const languageButtons = document.querySelectorAll('.languages button');
 for (const button of languageButtons) {
