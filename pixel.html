@@ -15,9 +15,9 @@ button{font:inherit;color:inherit;cursor:pointer;padding:0;background:transparen
 [hidden]{display:none!important}
 #start{position:absolute;inset:0;width:100%;height:100%;touch-action:none;font-size:6.8cqw;color:#9d2446}
 #start canvas,#scene{position:absolute;inset:0}
-#start span{position:absolute;left:0;width:100%;top:31%}
+#start span{position:absolute;left:0;width:100%;top:31.5%}
 #start span:last-child{top:75%}
-#window{position:absolute;top:16%;left:6.67%;width:86.66%;height:81%;background:#ffc8c2;border:.8cqw solid;box-shadow:2.3cqw 2.3cqw #f899a3;animation:pop .3s steps(6)}
+#window{position:absolute;top:16.4%;left:6.67%;width:86.66%;height:81%;background:#ffc8c2;border:.8cqw solid;box-shadow:2.3cqw 2.3cqw #f899a3;animation:pop .3s steps(6)}
 @keyframes pop{from{scale:.3;opacity:.15}}
 header{display:flex;align-items:center;background:#b4244e;color:#fff7e5;border-bottom:.8cqw solid #3c132c;height:9.5%;font-size:8cqw;padding:0 1.3cqw 0 3cqw;gap:2cqw}
 header button{background:#fff8e5;box-shadow:.6cqw .6cqw #801936;border:.7cqw solid #391329;color:#391329;font-size:6cqw;line-height:4.2cqw;width:6.6cqw;height:6cqw;position:relative}
@@ -43,6 +43,38 @@ nav button{width:15cqw;height:13cqw}
 .small header{height:100%}
 .small #meter,.small #scene,.small #win{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#window{animation:openWindow .32s steps(7);transform-origin:center 48%}
+@keyframes openWindow{from{scale:.84;opacity:0}to{scale:1;opacity:1}}
+#start:after{content:"";position:absolute;inset:14% 12%;border:1cqw solid #36132a;opacity:0}
+#start.opening{animation:expand .68s steps(9) both}
+#start.opening:after{animation:outlineIn .68s steps(8) both}
+@keyframes expand{0%,28%{transform:scale(1)}80%,100%{transform:translateY(9%) scale(1.2)}}
+@keyframes outlineIn{0%,45%{opacity:0}65%{opacity:1;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+body{overflow:hidden}
+#dog{width:59.4%;height:53.67%;top:22.93%;left:20.3%;pointer-events:none}
+#scene h1{font-size:8.65cqw;line-height:.96;pointer-events:none;white-space:pre}
+#scene h1 .icon{vertical-align:middle}
+#no,#yes{top:82%;height:13%;padding:0;line-height:1;font-size:8.4cqw}
+#no{left:62%;width:22%;font-size:7.6cqw}
+#no:before{content:none}
+#no.running{padding-top:3cqw;height:16%;transition:left .17s steps(6),top .17s steps(6),width .17s steps(6)}
+#no.running:before{content:"";width:.9cqw;height:.9cqw;background:white;border:.6cqw solid #43162d;left:32%;top:.9cqw;box-shadow:6cqw 0 0 -.55cqw white,6cqw 0 #43162d}
+#no.running b,#no.running em{position:absolute;bottom:-3.5cqw;width:3cqw;height:2.6cqw;border-left:1.4cqw solid #70243e;border-bottom:1.4cqw solid #70243e;left:25%;animation:walk .24s steps(2) infinite alternate}
+#no.running em{left:62%;animation-delay:-.24s}
+@keyframes walk{to{transform:translateY(-1.8cqw) scaleX(-1)}}
+#no.running span:before,#no.running span:after{content:"";position:absolute;top:55%;width:6cqw;height:1.4cqw;background:#421c36;left:-6cqw;transform:skewY(-32deg)}
+#no.running span:after{left:100%;transform:skewY(32deg)}
+#no.final{background:#ffb5bb}#window:has(#no.final):not(.small){transform:translateY(-2.5%) scale(1.055);transition:transform .3s steps(6)}
+#yes{left:15%;width:28%;outline-offset:1.9cqw;transition:width .2s steps(4),left .2s steps(4),background .2s}
+#yes.big{height:17%;top:79%;background:#f04153;color:ivory;font-size:15cqw}
+#album{position:absolute;top:79%;left:25%;width:50%;height:16%;font-size:8cqw;background:ivory;border:.8cqw solid;box-shadow:0 1cqw #b4244e}
+#sparks{position:absolute;inset:0;pointer-events:none;z-index:4}
+#sparks i{position:absolute;width:1.25cqw;height:1.25cqw;animation:burst .85s steps(10) forwards}
+@keyframes burst{to{translate:var(--x) var(--y);opacity:0}}
+#meter .icon{width:5.45cqw}
+#start span{font-size:6.35cqw}
+#start .icon{width:4.1cqw;height:3.5cqw}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <canvas id="sky"></canvas>
 <main>
@@ -50,14 +82,14 @@ nav button{width:15cqw;height:13cqw}
 <div id="window" hidden>
 <header><i class="icon"></i> LOVE<button id="mini" aria-label="Minimize or restore">-</button><button id="close" aria-label="Start over">x</button></header>
 <div id="meter" aria-label="Love meter"></div>
-<div id="scene">
+<div id="scene"><div id="sparks"></div>
 <h1>Happy 1 month,<br>my love <i class="icon"></i><br>Still love me?</h1>
-<canvas id="dog" width="76" height="60"></canvas>
-<button id="yes" class="choice">YES</button><button id="no" class="choice">NO!</button>
+<button id="album" hidden aria-label="View photos">Photos ♡</button><canvas id="dog" width="76" height="70"></canvas>
+<button id="yes" class="choice">YES</button><button id="no" class="choice"><b></b><span>NO</span><em></em></button>
 </div>
 <div id="win" hidden><h1>I love you too! <i class="icon"></i></h1><img id="pic" alt=""><nav><button id="prev" aria-label="Previous photo">&lt;</button><span id="count"></span><button id="next" aria-label="Next photo">&gt;</button></nav></div>
 </div>
 </main>
-<script src="pixel.js"></script>
+<script src="pixel.js?v=2"></script>
 <style>#pic{touch-action:pan-y;-webkit-user-drag:none}#yes:focus:not(:focus-visible){outline:.75cqw dashed #a12244}</style>
 </html>

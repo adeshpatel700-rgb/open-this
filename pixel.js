@@ -61,47 +61,102 @@ function drawBow(){
   }
   box(74+d*25,118,3,3,ink);box(74+d*25,119,2,2,red);
  }
- const a=47+pull-launch;
- box(74,a-9,2,21,ink);box(75,a-8,1,19,'#cb7562');
- for(let i=0;i<4;i++){
-  line(73,a+9+i,70,a+6+i,red);line(77,a+9+i,80,a+6+i,red);
+ const a=44+pull;
+ if(pull>0){
+  const tip=Math.round(43+Math.min(1,pull/15)*38+pull);
+  box(75,tip,1,y-tip,ink);heart(75,tip,4);
+  line(75,y-2,70,y-7,red);line(75,y-2,80,y-7,red);
+  return;
  }
- heart(75,a,4);
- box(74,a-5,2,14,ink);
- if(launch>27)for(let i=0;i<10;i++)heart(75+Math.sin(i*3)*launch/2,35+Math.cos(i*3)*launch/2,2);
+ box(75,a-6,1,17,ink);
+ for(let i=0;i<4;i++){
+  line(73,a+3+i,70,a+i,red);line(77,a+3+i,80,a+i,red);
+ }
+ box(73,54,5,1,'#d59589');box(73,56,5,1,'#d59589');box(75,52,1,6,ink);
+ box(75,a-5,1,14,ink);
+ if(launch>5&&launch<34)for(let i=0;i<6;i++)heart(75+Math.sin(i*3)*launch/2,24-launch/2+Math.cos(i*3)*launch/3,1);
+}
+let accepted=false,typedAt=0,actionAt=0;
+const question='Happy 1 month,\nmy love ♥\nStill love me?';
+function typeQuestion(t){
+ const title=$('#scene h1');
+ const message=accepted?'Happy 1 month,\nmy love ♥\nI love you too!':question;
+ const n=still||accepted?message.length:Math.max(0,Math.floor((t-typedAt)/39));
+ const text=message.slice(0,n);
+ if(title.dataset.value===text)return;
+ title.dataset.value=text;
+ title.innerHTML=text.replace('♥','<i class="icon"></i>');
 }
 function puppy(t){
- c=$('#dog').getContext('2d');c.clearRect(0,0,76,60);
- c.save();c.translate(0,still?0:Math.round(Math.sin(t/250)));
- oval(38,44,16,12,tan);
- oval(38,45,11,11,white);
- for(const d of [-1,1])oval(38+d*8,55,6,3,white);
- heart(38,42,5);
- for(const d of [-1,1])oval(38+d*12,45,4,5,'#efaa63');
- oval(38,25,23,17,tan);
- for(let i=0;i<14;i++)box(35+Math.floor(i/5),9+i,7-2*Math.floor(i/5),1,white);
- oval(38,33,10,8,white,white);
+ typeQuestion(t);
+ c=$('#dog').getContext('2d');c.setTransform(1,0,0,1,0,10);c.clearRect(0,-10,76,70);
+ const wave=still?0:Math.sin(t/175),surprise=!still&&t-actionAt<330;
+ const sad=!level&&!accepted&&!still&&t-typedAt>1550;
+ const happy=accepted||level===1;
+ const raised=level>=4||accepted;
+ const bob=still?0:Math.round(wave*(happy?2:1));
+ const y=27+bob+(sad?1:0);
+ // Feet and body
+ oval(38,45,16,11,'#edaa6d');
+ oval(38,46,13,10,white);
  for(const d of [-1,1]){
-  c.save();c.translate(38+24*d,14-level*.35);c.scale(d,1);
-  for(let i=-12;i<=12;i++){
-   const w=Math.round(7*Math.sqrt(1-(i/12.2)**2));
-   const y=Math.round(-i*(.21+level*.119));
-   box(i,y-w,1,2*w+1,ink);
-   if(w>1&&Math.abs(i)<12)box(i,y-w+1,1,2*w-1,ear);
-  }
-  c.restore();
-  const x=38+11*d;
-  if(level===1||(!still&&t%3400<120)){
-   line(x-3,26,x,23,ink);line(x,23,x+3,26,ink);
-  }else{
-   oval(x,24,3,4,ink);box(x,22,2,2,white);
-  }
-  box(36+16*d,30,5,2,'#f09285');
+  const x=38+d*7;
+  oval(x,56,7,3,white);
+  box(x-4,54,9,3,white);
+  line(x-4,58,x+4,58,'#ecd9c5');
  }
- oval(38,29,2,1,ink);
- oval(38,33,level>2?2:4,3,ink);box(36,34,4,2,red);box(37,31,2,1,white);
- if(level>1)for(const d of [-1,1])box(37+12*d,28,2,3,'#c1e4ff');
- c.restore();
+ // Pixel-stepped cheeks, white blaze and muzzle
+ oval(38,y,23,17,tan);
+ for(let i=0;i<16;i++){
+  const r=[4,4,3,3,3,2,2,2,2,2,1,1,1,1,0,0][i];
+  box(38-r,y-16+i,2*r+1,1,white);
+ }
+ oval(38,y+8,10,8,white,white);
+ oval(38,y+11,8,5,white,white);
+ for(const d of [-1,1]){
+  const x=38+d*(sad?9:10);
+  box(36+d*16,y+5,5,2,'#f99495');
+  if(happy&&!surprise){
+   line(x-3,y+1,x,y-2,ink);line(x,y-2,x+3,y+1,ink);
+   line(x-2,y+1,x,y-1,ink);line(x,y-1,x+2,y+1,ink);
+  }else{
+   oval(x,y,level>=4||sad?3:2,level>=4?4:3,ink);
+   box(x-1,y-2,2,2,white);
+   if(sad||level===5)box(x-2,y+2,4,1,'#d9efff');
+   if(sad)line(x-3*d,y-7,x+2*d,y-5,ink);
+  }
+  // Soft folded ears change direction with the response.
+  const angle=sad?1.56:raised?-.59:level===1?-.22:level===3?-.06:.36;
+  const a=angle+(still?0:.12*wave)+(surprise?-.2:0);
+  const baseX=38+d*(sad?19:14),baseY=y-(sad?9:raised?10:11);
+  for(let edge=1;edge>=0;edge--){
+   for(let i=0;i<=19;i++){
+    const r=Math.round(3.5+2.6*Math.sin(Math.PI*i/20))+edge;
+    const u=baseX+d*Math.round(i*Math.cos(a)),v=baseY+Math.round(i*Math.sin(a)+1.5*Math.sin(i/5));
+    for(let j=-r;j<=r;j++){
+     const w=Math.floor(Math.sqrt(r*r-j*j));
+     box(u-w,v+j,w*2+1,1,edge?ink:ear);
+    }
+   }
+  }
+ }
+ oval(38,y+5,2,1,ink);
+ if(happy){
+  oval(38,y+9,5,3,ink);oval(38,y+11,3,2,red,red);
+  box(36,y+7,4,1,white);
+ }else if(level||surprise){
+  oval(38,y+9,2,2,ink);box(37,y+10,2,1,red);
+ }else{
+  line(38,y+6,38,y+8,ink);
+  for(const d of [-1,1]){box(37+d*2,y+8,2,1,ink);box(38+d*3,y+7,1,1,ink)}
+ }
+ const hy=46+bob;
+ heart(38,hy,5);box(33,hy-3,2,1,white);
+ for(const d of [-1,1]){
+  const x=38+12*d;
+  oval(x,hy+1,4,5,'#f5b774');
+  box(x-3,hy+4,7,1,ear);box(x-2,hy-2,5,1,'#ffda94');
+ }
 }
 function meter(n){
  $('#meter').replaceChildren();
@@ -113,12 +168,14 @@ function shoot(){
  if(start.hidden||launch)return;
  drag=null;launch=1;
  const begin=performance.now(),amount=pull;
+ start.classList.add('opening');
  function fire(t){
-  const f=still?1:Math.min(1,(t-begin)/480);
+  const f=still?1:Math.min(1,(t-begin)/675);
   pull=Math.round(amount*Math.max(0,1-f*4));launch=1+Math.round(60*f);
   drawBow();
   if(f<1)return requestAnimationFrame(fire);
-  start.hidden=true;panel.hidden=false;meter(0);puppy(t);yes.focus({preventScroll:true});
+  start.hidden=true;panel.hidden=false;meter(0);typedAt=t+80;puppy(t);
+  yes.focus({preventScroll:true});
  }
  requestAnimationFrame(fire);
 }
@@ -130,16 +187,25 @@ start.onpointermove=e=>{
 start.onpointercancel=()=>{drag=null;pull=0;drawBow()};
 start.onpointerup=shoot;
 start.onclick=shoot;
+function scatter(x,y){
+ if(still)return;
+ for(let i=0;i<28;i++){
+  const dot=document.createElement('i');
+  dot.style.cssText='left:'+x+'%;top:'+y+'%;background:'+[ink,red,white,pink][i%4]+';--x:'+(Math.random()*40-20)+'cqw;--y:'+(Math.random()*40-24)+'cqw';
+  $('#sparks').append(dot);setTimeout(()=>dot.remove(),950);
+ }
+}
 function dodge(){
  if(level===5){reset();return}
- level++;meter(level);
- const [x,y]=[[4,36],[68,30],[5,56],[61,48],[66,41]][level-1];
- no.style.left=x+'%';no.style.top=y+'%';no.style.width=(22+level*2)+'%';
- no.textContent=['NO!','NO!','NOO','NOOO','NOOOO'][level-1];
- const width=24+level*8.5;
- yes.style.width=width+'%';yes.style.left=(level===1?14:(100-width)/2)+'%';
- if(level>1){yes.style.background=red;yes.style.color=white;yes.style.fontSize=7+level*1.5+'cqw';yes.style.height='17%'}
- puppy(performance.now());
+ level++;meter(level);actionAt=performance.now();
+ const [x,y,w,label]=[[4,37,22,'NO!'],[69,30,23,'NO!'],[39,32,23,'NO!'],[8,51,26,'NOO'],[62,53,30,'NOOOO']][level-1];
+ no.classList.add('running');
+ no.style.left=x+'%';no.style.top=y+'%';no.style.width=w+'%';
+ no.querySelector('span').textContent=label;
+ const width=[29,33,38,48,66][level-1];
+ yes.style.width=width+'%';yes.style.left=[14,13,12,14,15][level-1]+'%';
+ if(level===5){yes.classList.add('big');no.classList.add('final');scatter(78,91)}
+ puppy(actionAt);
 }
 no.onclick=dodge;
 function display(n){
@@ -148,6 +214,11 @@ function display(n){
  $('#count').textContent=(photo+1)+' / 6';
 }
 yes.onclick=()=>{
+ accepted=true;actionAt=performance.now();yes.hidden=no.hidden=true;
+ meter(5);scatter(50,56);puppy(actionAt);$('#album').hidden=false;
+ $('#album').focus({preventScroll:true});
+};
+$('#album').onclick=()=>{
  meter(5);$('#scene').hidden=true;$('#win').hidden=false;display(0);
  if(!still)$('#pic').animate([{transform:'scale(.3) rotate(-15deg)'},{transform:'none'}],{duration:450,easing:'steps(9)'});
 };
@@ -160,7 +231,8 @@ $('#mini').onclick=()=>panel.classList.toggle('small');
 function reset(){
  panel.hidden=true;panel.className='';start.hidden=false;pull=launch=level=0;
  $('#scene').hidden=false;$('#win').hidden=true;
- no.removeAttribute('style');yes.removeAttribute('style');no.textContent='NO!';drawBow();
+ no.removeAttribute('style');yes.removeAttribute('style');no.querySelector('span').textContent='NO';accepted=false;yes.hidden=no.hidden=false;
+ no.className=yes.className='choice';$('#album').hidden=true;start.className='';drawBow();
 }
 $('#close').onclick=reset;
 drawBow();
@@ -170,5 +242,3 @@ function tick(t){
  requestAnimationFrame(tick);
 }
 if(!still)requestAnimationFrame(tick);
-
-
